@@ -1,0 +1,6 @@
+# Global code ownership
+# This file defines default code owners for the repository
+# Code owners will be automatically requested for review on pull requests
+
+# Default owner for all files
+* @wmarzella
