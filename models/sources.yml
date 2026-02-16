@@ -1,0 +1,53 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: Raw data from source systems
+    tables:
+      - name: customers
+        description: Customer data
+        columns:
+          - name: customer_id
+            description: Unique customer identifier
+            tests:
+              - not_null
+              - unique
+          - name: customer_name
+            description: Customer full name
+          - name: email
+            description: Customer email address
+          - name: created_at
+            description: Account creation timestamp
+          - name: phone_number
+            description: Customer phone number (newly discovered)
+          - name: last_login_date
+            description: Last login timestamp (newly discovered)
+
+      - name: orders
+        description: Order transactions
+        columns:
+          - name: order_id
+            description: Unique order identifier
+            tests:
+              - not_null
+              - unique
+          - name: customer_id
+            description: Customer who placed the order
+          - name: order_date
+            description: Date order was placed
+          - name: total_amount
+            description: Total order amount
+          - name: discount_amount
+            description: Order discount amount (newly discovered)  
+          - name: shipping_cost
+            description: Shipping cost (newly discovered)
+
+      - name: products
+        description: Product catalog
+        columns:
+          - name: product_id
+            description: Unique product identifier
+          - name: product_name
+            description: Product name
+          - name: category
+            description: Product category
