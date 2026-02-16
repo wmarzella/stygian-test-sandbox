@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned and standardized customer data
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_orders
+    # Missing description - documentation gap
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        # Missing description - documentation gap
+        tests:
+          - not_null
+      - name: order_date
+        tests:
+          - not_null
+
+  - name: customer_orders
+    description: Customer order summary metrics
+    # Missing column descriptions - documentation gap
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_unused_model
+    # Missing description and tests - multiple gaps
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
