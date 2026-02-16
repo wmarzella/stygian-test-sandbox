@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned and standardized customer data
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_orders
+    description: Cleaned and standardized order transaction data
+    columns:
+      - name: order_id
+        description: Unique order identifier
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: References customer who placed the order
+        tests:
+          - not_null
+      - name: order_date
+        description: Date when the order was placed
+        tests:
+          - not_null
+      - name: total_amount
+        description: Total monetary amount of the order
+
+  - name: customer_orders
+    description: Customer order summary metrics and aggregations
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: Customer full name
+      - name: email
+        description: Customer email address  
+      - name: total_orders
+        description: Count of orders placed by customer
+      - name: total_spent
+        description: Total amount spent by customer across all orders
+
+  - name: stg_unused_model
+    description: Cleaned and standardized product catalog data
+    columns:
+      - name: product_id
+        description: Unique product identifier
+        tests:
+          - not_null
+          - unique
+      - name: product_name
+        description: Product display name
+      - name: category
+        description: Product category classification
